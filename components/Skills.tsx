@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { portfolioData, SkillCategory } from "../data/portfolio";
+import { portfolioData, SkillCategory } from "@/data/portfolio";
 
 export default function Skills() {
   const { skills } = portfolioData;

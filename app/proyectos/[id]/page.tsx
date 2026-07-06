@@ -2,7 +2,7 @@
 
 import React, { useState, use } from "react";
 import Link from "next/link";
-import { portfolioData, Project } from "../../../data/portfolio";
+import { portfolioData, Project } from "@/data/portfolio";
 
 interface PageProps {
   params: Promise<{ id: string }>;

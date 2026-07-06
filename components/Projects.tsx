@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import { portfolioData, Project } from "../data/portfolio";
+import { portfolioData, Project } from "@/data/portfolio";
 import Link from "next/link";
 
 export default function Projects() {
   const { projects } = portfolioData;
-  
+
   const getStackBadgeColor = (tech: string) => {
     const t = tech.toLowerCase();
     if (t.includes("c++")) return "bg-indigo-950/30 border-indigo-500/20 text-indigo-300";
@@ -18,7 +18,7 @@ export default function Projects() {
   return (
     <section id="projects" className="relative py-24 bg-[#030712] border-t border-gray-900/40">
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8">
-        
+
         {/* Section Header */}
         <div className="flex flex-col items-start mb-16 max-w-2xl">
           <span className="text-xs font-semibold tracking-wider text-indigo-400 uppercase mb-2">
@@ -112,7 +112,7 @@ export default function Projects() {
                   <div className="text-xs text-gray-400 font-semibold tracking-wide mb-3 border-b border-gray-800/50 pb-2">
                     Destacados de Ingeniería
                   </div>
-                  
+
                   {/* Highlights list */}
                   <ul className="flex flex-col gap-3 text-xs text-gray-300">
                     {project.highlights.map((highlight, hIdx) => (

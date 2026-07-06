@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { portfolioData } from "../data/portfolio";
+import { portfolioData } from "@/data/portfolio";
 
 export default function Hero() {
   const { name, subtitles, focusText, githubUrl, linkedinUrl } = portfolioData.personalInfo;

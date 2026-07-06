@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { portfolioData } from "../data/portfolio";
+import { portfolioData } from "@/data/portfolio";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
