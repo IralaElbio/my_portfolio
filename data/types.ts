@@ -22,7 +22,7 @@ export interface DetailSection {
 export interface ProjectDetails {
   videoUrl?: string;
   technicalAchievements: string[];
-  technicalHighlights: string[];
+  technicalHighlights?: string[];
   sections: DetailSection[];
 }
 
