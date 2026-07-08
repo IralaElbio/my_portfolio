@@ -1,4 +1,4 @@
-import { PortfolioData } from "./types";
+import { PortfolioData } from "../types";
 
 export const personalInfo: PortfolioData["personalInfo"] = {
   name: "Elbio Irala",

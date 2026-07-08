@@ -1,0 +1,59 @@
+{
+  "common": {
+    "nav": {
+      "projects": "Projects",
+      "skills": "Skills",
+      "contact": "Contact"
+    },
+    "resumeBtn": "Download CV",
+    "backToProjects": "Back to Projects",
+    "studyCase": "Case Study",
+    "profileDetails": "Profile Details",
+    "inProgress": "In progress",
+    "rights": "Designed with Next.js & Tailwind CSS."
+  },
+  "home": {
+    "badge": "Engineering Student & Software Developer",
+    "profileFields": {
+      "education": "Academic Background",
+      "educationVal": "Computer Engineering (UBA)",
+      "specialty": "Specialty",
+      "specialtyVal": "Gameplay & Systems Programming",
+      "languages": "Languages of Interest",
+      "languagesVal": "C++, C#, Python, TypeScript",
+      "interests": "Development Interests",
+      "interestsVal": "Logical Systems, Engines & Backend"
+    },
+    "viewProjects": "View Projects"
+  },
+  "projects": {
+    "tag": "Selected Projects",
+    "title": "Software Engineering & Logical Architecture",
+    "subtitle": "A collection of projects focused on performance, optimization, decoupling, and concurrency.",
+    "codeLink": "Code on GitHub",
+    "studyCaseLink": "View Case Study",
+    "highlightsHeader": "Engineering Highlights",
+    "roadmapHeader": "Next update"
+  },
+  "projectDetail": {
+    "notFound": "Project Not Found",
+    "notFoundText": "The requested case study does not exist or has no details available.",
+    "backHome": "Back to Home",
+    "achievements": "Architecture & Engineering Achievements",
+    "breakdown": "Architecture Breakdown",
+    "deepAnalysis": "Deep System Analysis",
+    "deepAnalysisText": "Explore the software design decisions and problem-solving of each component.",
+    "technicalDiagram": "Technical Diagram / UML",
+    "maximize": "Maximize",
+    "resolvedChallenges": "Resolved Technical Challenges",
+    "challengeLabel": "THE CHALLENGE:",
+    "solutionLabel": "THE SOLUTION:",
+    "keyComponents": "Key Components & Implementation"
+  },
+  "skills": {
+    "tag": "Technical Skills",
+    "title": "Core Competencies",
+    "description": "Technical specialization focused on solving complex logical problems, algorithm optimization, and designing solid architectural foundations.",
+    "labels": ["Architecture", "Algorithms", "Technologies"]
+  }
+}

@@ -1,16 +1,24 @@
 "use client";
 
 import React from "react";
-import { portfolioData } from "@/data/portfolio";
 
-export default function Footer() {
-  const { email, githubUrl, linkedinUrl } = portfolioData.personalInfo;
+interface FooterProps {
+  personalInfo: {
+    email: string;
+    githubUrl: string;
+    linkedinUrl: string;
+  };
+  dict: any;
+}
+
+export default function Footer({ personalInfo, dict }: FooterProps) {
+  const { email, githubUrl, linkedinUrl } = personalInfo;
 
   return (
     <footer id="contact" className="relative w-full border-t border-gray-900/40 bg-[#030712] py-12 md:py-16">
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         <h2 className="text-xs font-semibold tracking-wider text-indigo-400 uppercase mb-6">
-          Contacto & Redes
+          {dict.nav.contact}
         </h2>
 
         {/* Social Icons */}
@@ -19,7 +27,7 @@ export default function Footer() {
           <a
             href={`mailto:${email}`}
             className="flex items-center justify-center w-12 h-12 rounded-xl border border-gray-800 bg-gray-900/30 hover:bg-indigo-950/20 hover:border-indigo-500/30 hover:text-indigo-400 text-gray-300 transition-all duration-300 group"
-            title="Enviar Correo"
+            title="Email"
             aria-label="Email"
           >
             <svg
@@ -40,7 +48,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center w-12 h-12 rounded-xl border border-gray-800 bg-gray-900/30 hover:bg-indigo-950/20 hover:border-indigo-500/30 hover:text-indigo-400 text-gray-300 transition-all duration-300 group"
-            title="Perfil de GitHub"
+            title="GitHub"
             aria-label="GitHub"
           >
             <svg
@@ -63,7 +71,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center w-12 h-12 rounded-xl border border-gray-800 bg-gray-900/30 hover:bg-indigo-950/20 hover:border-indigo-500/30 hover:text-indigo-400 text-gray-300 transition-all duration-300 group"
-            title="Perfil de LinkedIn"
+            title="LinkedIn"
             aria-label="LinkedIn"
           >
             <svg
@@ -83,7 +91,7 @@ export default function Footer() {
 
         {/* Footer base copyright */}
         <div className="text-xs text-gray-500">
-          <span>© {new Date().getFullYear()} Elbio Irala. Diseñado con Next.js & Tailwind CSS.</span>
+          <span>© {new Date().getFullYear()} Elbio Irala. {dict.rights}</span>
         </div>
       </div>
     </footer>

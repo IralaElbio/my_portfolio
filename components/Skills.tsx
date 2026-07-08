@@ -1,28 +1,31 @@
 "use client";
 
 import React from "react";
-import { portfolioData, SkillCategory } from "@/data/portfolio";
+import { SkillCategory } from "@/data/portfolio";
 
-export default function Skills() {
-  const { skills } = portfolioData;
+interface SkillsProps {
+  skills: SkillCategory[];
+  dict: any;
+}
 
+export default function Skills({ skills, dict }: SkillsProps) {
   const getCategoryStyles = (index: number) => {
     switch (index) {
       case 0: // Systems
         return {
-          label: "Arquitectura",
+          label: dict.labels[0],
           textClass: "text-indigo-400",
           borderClass: "hover:border-indigo-500/30"
         };
       case 1: // Algorithms
         return {
-          label: "Algoritmia",
+          label: dict.labels[1],
           textClass: "text-purple-400",
           borderClass: "hover:border-purple-500/30"
         };
       default: // Languages
         return {
-          label: "Tecnologías",
+          label: dict.labels[2],
           textClass: "text-emerald-400",
           borderClass: "hover:border-emerald-500/30"
         };
@@ -36,13 +39,13 @@ export default function Skills() {
         {/* Section Header */}
         <div className="flex flex-col items-start mb-16 max-w-2xl">
           <span className="text-xs font-semibold tracking-wider text-indigo-400 uppercase mb-2">
-            Habilidades Técnicas
+            {dict.tag}
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
-            Competencias Core
+            {dict.title}
           </h2>
           <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-            Especialización técnica enfocada en la resolución de problemas lógicos complejos, la optimización de algoritmos y el diseño de bases arquitectónicas sólidas.
+            {dict.description}
           </p>
         </div>
 

@@ -1,4 +1,4 @@
-import { Project } from "@/data/types";
+import { Project } from "../../types";
 
 export const bazaarTransactionsProject: Project = {
   id: "bazaar-transactions",

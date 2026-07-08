@@ -1,17 +1,16 @@
 "use client";
 
-import React, { useState, use } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { portfolioData, Project } from "@/data/portfolio";
+import { Project } from "@/data/portfolio";
 
-interface PageProps {
-  params: Promise<{ id: string }>;
+interface ProjectDetailClientProps {
+  project: Project;
+  dict: any;
+  locale: string;
 }
 
-export default function ProjectDetailPage({ params }: PageProps) {
-  const { id } = use(params);
-  const project = portfolioData.projects.find((p) => p.id === id);
-
+export default function ProjectDetailClient({ project, dict, locale }: ProjectDetailClientProps) {
   // State for active tab in architecture details
   const [activeTab, setActiveTab] = useState<string>("lobby");
   // State for active challenge index within the selected section
@@ -22,13 +21,13 @@ export default function ProjectDetailPage({ params }: PageProps) {
   if (!project || !project.details) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-[#030712] text-gray-100 px-6">
-        <h1 className="text-3xl font-bold text-red-400 mb-4">Proyecto No Encontrado</h1>
-        <p className="text-gray-400 mb-8">El caso de estudio solicitado no existe o no tiene detalles disponibles.</p>
+        <h1 className="text-3xl font-bold text-red-400 mb-4">{dict.projectDetail.notFound}</h1>
+        <p className="text-gray-400 mb-8">{dict.projectDetail.notFoundText}</p>
         <Link
-          href="/"
+          href={`/${locale}`}
           className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all duration-300 shadow-lg shadow-indigo-500/20"
         >
-          Volver al Inicio
+          {dict.projectDetail.backHome}
         </Link>
       </div>
     );
@@ -51,7 +50,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
       <header className="sticky top-0 z-40 w-full bg-[#030712]/70 backdrop-blur-md border-b border-gray-900/40 px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link
-            href="/#projects"
+            href={`/${locale}#projects`}
             className="group flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors duration-300 font-medium"
           >
             <svg
@@ -64,10 +63,10 @@ export default function ProjectDetailPage({ params }: PageProps) {
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
-            <span>Volver a Proyectos</span>
+            <span>{dict.common.backToProjects}</span>
           </Link>
           <div className="text-xs text-indigo-400 font-semibold tracking-wider uppercase">
-            Ingeniería de Software • Caso de Estudio
+            {locale === "en" ? "Software Engineering • Case Study" : "Ingeniería de Software • Caso de Estudio"}
           </div>
         </div>
       </header>
@@ -103,7 +102,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                 <svg className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
                 </svg>
-                <span>Explorar código fuente en GitHub</span>
+                <span>{locale === "en" ? "Explore source code on GitHub" : "Explorar código fuente en GitHub"}</span>
               </a>
             </div>
           )}
@@ -126,7 +125,9 @@ export default function ProjectDetailPage({ params }: PageProps) {
                 ></iframe>
               </div>
               <span className="text-xs text-gray-500 mt-2.5 text-center italic">
-                Video demostrativo: Jugabilidad y sincronización en tiempo real cliente-servidor.
+                {locale === "en" 
+                  ? "Demo video: Real-time gameplay and client-server synchronization." 
+                  : "Video demostrativo: Jugabilidad y sincronización en tiempo real cliente-servidor."}
               </span>
             </div>
           )}
@@ -135,7 +136,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
           <div className="lg:col-span-5 flex flex-col justify-between bg-gray-950/40 border border-gray-800/40 rounded-2xl p-6 backdrop-blur-sm">
             <div>
               <h3 className="text-sm font-semibold tracking-wider text-indigo-400 uppercase mb-4 pb-2 border-b border-gray-900">
-                Arquitectura y Logros de Ingeniería
+                {dict.projectDetail.achievements}
               </h3>
               <ul className="space-y-3.5 text-xs text-gray-300 leading-relaxed">
                 {details.technicalAchievements.map((achievement, idx) => (
@@ -153,13 +154,13 @@ export default function ProjectDetailPage({ params }: PageProps) {
         <section className="mb-12">
           <div className="mb-8">
             <span className="text-xs font-semibold tracking-wider text-indigo-400 uppercase mb-2 block">
-              Desglose de Arquitectura
+              {dict.projectDetail.breakdown}
             </span>
             <h2 className="text-2xl md:text-3xl font-bold text-white">
-              Análisis Profundo del Sistema
+              {dict.projectDetail.deepAnalysis}
             </h2>
             <p className="text-gray-400 text-sm mt-1">
-              Explora las decisiones de diseño de software y resolución de problemas de cada componente del servidor.
+              {dict.projectDetail.deepAnalysisText}
             </p>
           </div>
 
@@ -202,7 +203,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
               {activeSection.diagramUrl && (
                 <div className="glass-card rounded-2xl p-4 overflow-hidden border border-gray-800/60 bg-gray-950/20 group">
                   <div className="text-xs font-semibold text-gray-400 mb-3 flex items-center justify-between">
-                    <span>Diagrama Técnico / UML</span>
+                    <span>{dict.projectDetail.technicalDiagram}</span>
                     <button
                       onClick={() => setLightboxImage(activeSection.diagramUrl || null)}
                       className="text-indigo-400 hover:text-indigo-300 transition-colors text-[11px] font-bold flex items-center gap-1 cursor-pointer"
@@ -210,7 +211,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
                       </svg>
-                      Maximizar
+                      {dict.projectDetail.maximize}
                     </button>
                   </div>
                   <div
@@ -234,7 +235,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
               {/* Challenges & Solutions Accordion */}
               <div className="glass-card rounded-2xl p-6">
                 <h3 className="text-sm font-semibold tracking-wider text-indigo-400 uppercase mb-4 pb-2 border-b border-gray-900">
-                  Desafíos Técnicos Resolutos
+                  {dict.projectDetail.resolvedChallenges}
                 </h3>
                 
                 <div className="space-y-3">
@@ -265,11 +266,11 @@ export default function ProjectDetailPage({ params }: PageProps) {
                       {expandedChallenge === cIdx && (
                         <div className="p-4 border-t border-gray-900 bg-gray-950/20 text-xs space-y-3 animate-fade-in-up">
                           <div className="p-3 rounded-lg bg-red-950/10 border border-red-500/10">
-                            <span className="font-extrabold text-red-400 block mb-1">EL DESAFÍO:</span>
+                            <span className="font-extrabold text-red-400 block mb-1">{dict.projectDetail.challengeLabel}</span>
                             <p className="text-gray-400 leading-relaxed">{challenge.challenge}</p>
                           </div>
                           <div className="p-3 rounded-lg bg-indigo-950/15 border border-indigo-500/10">
-                            <span className="font-extrabold text-indigo-400 block mb-1">LA SOLUCIÓN:</span>
+                            <span className="font-extrabold text-indigo-400 block mb-1">{dict.projectDetail.solutionLabel}</span>
                             <p className="text-gray-300 leading-relaxed">{challenge.solution}</p>
                           </div>
                         </div>
@@ -283,7 +284,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
               {activeSection.subSections && activeSection.subSections.length > 0 && (
                 <div className="glass-card rounded-2xl p-6">
                   <h3 className="text-sm font-semibold tracking-wider text-purple-400 uppercase mb-4 pb-2 border-b border-gray-900">
-                    Componentes e Implementación Clave
+                    {dict.projectDetail.keyComponents}
                   </h3>
 
                   <div className="space-y-4">
