@@ -1,10 +1,20 @@
 "use client";
 
 import React from "react";
-import { portfolioData } from "../data/portfolio";
 
-export default function Hero() {
-  const { name, subtitles, focusText, githubUrl, linkedinUrl } = portfolioData.personalInfo;
+interface HeroProps {
+  personalInfo: {
+    name: string;
+    subtitles: string[];
+    focusText: string;
+    githubUrl: string;
+    linkedinUrl: string;
+  };
+  dict: any;
+}
+
+export default function Hero({ personalInfo, dict }: HeroProps) {
+  const { name, subtitles, focusText, githubUrl, linkedinUrl } = personalInfo;
 
   return (
     <section className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden bg-[#030712]">
@@ -16,7 +26,7 @@ export default function Hero() {
         
         {/* Academic & Tech Status Badge */}
         <span className="text-xs md:text-sm font-semibold tracking-wide text-indigo-400 mb-4 px-4 py-1.5 rounded-full border border-indigo-500/10 bg-indigo-950/20 backdrop-blur-sm">
-          Estudiante de Ingeniería & Desarrollador de Software
+          {dict.home.badge}
         </span>
         
         {/* Name Title */}
@@ -44,27 +54,27 @@ export default function Hero() {
         {/* Dynamic metadata status card showing the student-professional balance */}
         <div className="w-full max-w-xl p-6 mb-10 rounded-2xl glass-card text-left text-sm text-gray-400">
           <div className="flex justify-between items-center mb-4 border-b border-gray-800/60 pb-3">
-            <span className="text-gray-200 font-bold tracking-tight">Detalles de Perfil</span>
+            <span className="text-gray-200 font-bold tracking-tight">{dict.common.profileDetails}</span>
             <span className="text-xs text-indigo-400 bg-indigo-950/40 px-2 py-0.5 rounded-full border border-indigo-500/15 font-medium">
-              En curso
+              {dict.common.inProgress}
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
             <div>
-              <span className="text-gray-500 font-semibold block text-xs mb-1 uppercase tracking-wider">Formación Académica</span>
-              <span className="text-gray-300">Ingeniería Informática (UBA)</span>
+              <span className="text-gray-500 font-semibold block text-xs mb-1 uppercase tracking-wider">{dict.home.profileFields.education}</span>
+              <span className="text-gray-300">{dict.home.profileFields.educationVal}</span>
             </div>
             <div>
-              <span className="text-gray-500 font-semibold block text-xs mb-1 uppercase tracking-wider">Especialidad</span>
-              <span className="text-gray-300">Gameplay & Systems Programming</span>
+              <span className="text-gray-500 font-semibold block text-xs mb-1 uppercase tracking-wider">{dict.home.profileFields.specialty}</span>
+              <span className="text-gray-300">{dict.home.profileFields.specialtyVal}</span>
             </div>
             <div>
-              <span className="text-gray-500 font-semibold block text-xs mb-1 uppercase tracking-wider">Lenguajes de Interés</span>
-              <span className="text-gray-300">C++, C#, Python, TypeScript</span>
+              <span className="text-gray-500 font-semibold block text-xs mb-1 uppercase tracking-wider">{dict.home.profileFields.languages}</span>
+              <span className="text-gray-300">{dict.home.profileFields.languagesVal}</span>
             </div>
             <div>
-              <span className="text-gray-500 font-semibold block text-xs mb-1 uppercase tracking-wider">Intereses de Desarrollo</span>
-              <span className="text-gray-300">Sistemas Lógicos, Motores y Backend</span>
+              <span className="text-gray-500 font-semibold block text-xs mb-1 uppercase tracking-wider">{dict.home.profileFields.interests}</span>
+              <span className="text-gray-300">{dict.home.profileFields.interestsVal}</span>
             </div>
           </div>
         </div>
@@ -75,7 +85,7 @@ export default function Hero() {
             href="#projects"
             className="w-full sm:w-auto text-center px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold tracking-wide transition-all duration-300 shadow-md hover:shadow-[0_0_20px_rgba(99,102,241,0.3)]"
           >
-            Ver Proyectos
+            {dict.home.viewProjects}
           </a>
           <a
             href={githubUrl}

@@ -1,11 +1,16 @@
 "use client";
 
 import React from "react";
-import { portfolioData, Project } from "../data/portfolio";
+import { Project } from "@/data/portfolio";
+import Link from "next/link";
 
-export default function Projects() {
-  const { projects } = portfolioData;
-  
+interface ProjectsProps {
+  projects: Project[];
+  dict: any;
+  locale: string;
+}
+
+export default function Projects({ projects, dict, locale }: ProjectsProps) {
   const getStackBadgeColor = (tech: string) => {
     const t = tech.toLowerCase();
     if (t.includes("c++")) return "bg-indigo-950/30 border-indigo-500/20 text-indigo-300";
@@ -17,17 +22,17 @@ export default function Projects() {
   return (
     <section id="projects" className="relative py-24 bg-[#030712] border-t border-gray-900/40">
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8">
-        
+
         {/* Section Header */}
         <div className="flex flex-col items-start mb-16 max-w-2xl">
           <span className="text-xs font-semibold tracking-wider text-indigo-400 uppercase mb-2">
-            Proyectos Seleccionados
+            {dict.tag}
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
-            Ingeniería de Software & Arquitectura Lógica
+            {dict.title}
           </h2>
           <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-            Una colección de proyectos enfocados en el rendimiento, la optimización, el desacoplamiento y la concurrencia.
+            {dict.subtitle}
           </p>
         </div>
 
@@ -62,18 +67,18 @@ export default function Projects() {
                   </p>
                 </div>
 
-                {/* Github Link */}
-                {project.githubUrl && (
-                  <div className="mt-4 md:mt-0 pt-4 md:pt-0 border-t border-gray-800/40 md:border-t-0">
+                {/* Links */}
+                <div className="mt-4 md:mt-0 pt-4 md:pt-0 border-t border-gray-800/40 md:border-t-0 flex flex-wrap gap-4 items-center">
+                  {project.githubUrl && (
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 font-medium transition-colors group"
+                      className="inline-flex items-center gap-1.5 text-xs text-indigo-400 hover:text-indigo-300 font-medium transition-colors group"
                     >
-                      <span>Explorar código en GitHub</span>
+                      <span>{dict.codeLink}</span>
                       <svg
-                        className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                        className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2.5"
@@ -83,17 +88,35 @@ export default function Projects() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                       </svg>
                     </a>
-                  </div>
-                )}
+                  )}
+
+                  {project.details && (
+                    <Link
+                      href={`/${locale}/proyectos/${project.id}`}
+                      className="inline-flex items-center gap-1.5 text-xs bg-indigo-650 hover:bg-indigo-600 border border-indigo-500/30 hover:border-indigo-500/50 text-white px-3.5 py-2 rounded-xl font-semibold transition-all duration-300 shadow-md shadow-indigo-555/10 hover:shadow-indigo-555/25 group cursor-pointer"
+                    >
+                      <span>{dict.studyCaseLink}</span>
+                      <svg
+                        className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                      </svg>
+                    </Link>
+                  )}
+                </div>
               </div>
 
-              {/* Right highlights column (Engineering points, roadmap) */}
               <div className="flex-1 flex flex-col justify-between bg-gray-950/40 rounded-xl p-5 border border-gray-800/40 z-10">
                 <div>
                   <div className="text-xs text-gray-400 font-semibold tracking-wide mb-3 border-b border-gray-800/50 pb-2">
-                    Destacados de Ingeniería
+                    {dict.highlightsHeader}
                   </div>
-                  
+
                   {/* Highlights list */}
                   <ul className="flex flex-col gap-3 text-xs text-gray-300">
                     {project.highlights.map((highlight, hIdx) => (
@@ -119,7 +142,7 @@ export default function Projects() {
                       >
                         <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                       </svg>
-                      Próxima actualización
+                      {dict.roadmapHeader}
                     </div>
                     <p className="text-xs text-gray-400 leading-relaxed italic">
                       {project.roadmap}

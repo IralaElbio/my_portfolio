@@ -1,0 +1,59 @@
+{
+  "common": {
+    "nav": {
+      "projects": "Proyectos",
+      "skills": "Habilidades",
+      "contact": "Contacto"
+    },
+    "resumeBtn": "Descargar CV",
+    "backToProjects": "Volver a Proyectos",
+    "studyCase": "Caso de Estudio",
+    "profileDetails": "Detalles de Perfil",
+    "inProgress": "En curso",
+    "rights": "Diseñado con Next.js & Tailwind CSS."
+  },
+  "home": {
+    "badge": "Estudiante de Ingeniería & Desarrollador de Software",
+    "profileFields": {
+      "education": "Formación Académica",
+      "educationVal": "Ingeniería Informática (UBA)",
+      "specialty": "Especialidad",
+      "specialtyVal": "Gameplay & Systems Programming",
+      "languages": "Lenguajes de Interés",
+      "languagesVal": "C++, C#, Python, TypeScript",
+      "interests": "Intereses de Desarrollo",
+      "interestsVal": "Sistemas Lógicos, Motores y Backend"
+    },
+    "viewProjects": "Ver Proyectos"
+  },
+  "projects": {
+    "tag": "Proyectos Seleccionados",
+    "title": "Ingeniería de Software & Arquitectura Lógica",
+    "subtitle": "Una colección de proyectos enfocados en el rendimiento, la optimización, el desacoplamiento y la concurrencia.",
+    "codeLink": "Código en GitHub",
+    "studyCaseLink": "Ver Caso de Estudio",
+    "highlightsHeader": "Destacados de Ingeniería",
+    "roadmapHeader": "Próxima actualización"
+  },
+  "projectDetail": {
+    "notFound": "Proyecto No Encontrado",
+    "notFoundText": "El caso de estudio solicitado no existe o no tiene detalles disponibles.",
+    "backHome": "Volver al Inicio",
+    "achievements": "Arquitectura y Logros de Ingeniería",
+    "breakdown": "Desglose de Arquitectura",
+    "deepAnalysis": "Análisis Profundo del Sistema",
+    "deepAnalysisText": "Explora las decisiones de diseño de software y resolución de problemas de cada componente.",
+    "technicalDiagram": "Diagrama Técnico / UML",
+    "maximize": "Maximizar",
+    "resolvedChallenges": "Desafíos Técnicos Resolutos",
+    "challengeLabel": "EL DESAFÍO:",
+    "solutionLabel": "LA SOLUCIÓN:",
+    "keyComponents": "Componentes e Implementación Clave"
+  },
+  "skills": {
+    "tag": "Habilidades Técnicas",
+    "title": "Competencias Core",
+    "description": "Especialización técnica enfocada en la resolución de problemas lógicos complejos, la optimización de algoritmos y el diseño de bases arquitectónicas sólidas.",
+    "labels": ["Arquitectura", "Algoritmia", "Tecnologías"]
+  }
+}
