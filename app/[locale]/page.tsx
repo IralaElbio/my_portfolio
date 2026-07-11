@@ -27,7 +27,12 @@ export default async function Home({ params }: HomeProps) {
         <Hero personalInfo={portfolioData.personalInfo} dict={dict} />
 
         {/* Selected engineering projects */}
-        <Projects projects={portfolioData.projects} dict={dict.projects} locale={locale} />
+        <Projects
+          projects={portfolioData.projects}
+          otherProjects={portfolioData.otherProjects}
+          dict={dict.projects}
+          locale={locale}
+        />
 
         {/* Core engineering technical skills */}
         <Skills skills={portfolioData.skills} dict={dict.skills} />

@@ -5,6 +5,7 @@ export const duckGameCloneProject: Project = {
   title: "Core Game Engine Architecture",
   stack: ["C++", "SFML", "Custom Physics"],
   summary: "From-scratch development of the backend and logical core of a multiplayer platformer game, bypassing commercial engines and network frameworks. Implementation of a parameterizable physics engine, AABB collision system, multithreaded architecture, and binary messaging for real-time synchronization.",
+  imageUrl: "/projects/duck-game-clone-cover.png",
   highlights: [
     "Manual implementation of the main game loop and fixed tick cycle.",
     "Management and integration of actor logical state in the backend (basic physics, AABB mathematical collisions).",

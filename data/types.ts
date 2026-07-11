@@ -35,7 +35,17 @@ export interface Project {
   roadmap?: string;
   githubUrl?: string;
   demoUrl?: string;
+  imageUrl?: string;
   details?: ProjectDetails;
+}
+
+export interface MentionedProject {
+  id: string;
+  title: string;
+  stack: string[];
+  description: string;
+  githubUrl?: string;
+  demoUrl?: string;
 }
 
 export interface SkillCategory {
@@ -49,11 +59,13 @@ export interface PortfolioData {
     title: string;
     subtitles: string[];
     focusText: string;
+    focusTextEn?: string; // Optional custom texts or standard
     resumeUrl: string;
     githubUrl: string;
     linkedinUrl: string;
     email: string;
   };
   projects: Project[];
+  otherProjects: MentionedProject[];
   skills: SkillCategory[];
 }

@@ -5,6 +5,7 @@ export const arenaInteligenteProject: Project = {
   title: "Simulation Framework for Intelligent Entities (Smart Arena)",
   stack: ["Unity", "C#", "Data-Oriented Logic"],
   summary: "Concurrent and decoupled simulation engine for agent control and combat systems in a grid environment.",
+  imageUrl: "/projects/arena-inteligente-cover.png",
   highlights: [
     "Centralization of the update loop (Update) in a single central manager (TaskExecutor) using a dynamic HashSet to optimize performance.",
     "Modular task architecture using interfaces (ICubeActionTask) and parallel processing through independent channels.",

@@ -33,7 +33,9 @@
     "codeLink": "Code on GitHub",
     "studyCaseLink": "View Case Study",
     "highlightsHeader": "Engineering Highlights",
-    "roadmapHeader": "Next update"
+    "roadmapHeader": "Next update",
+    "otherProjectsTitle": "Other Projects of Interest",
+    "otherProjectsSubtitle": "Showcasing utilities, libraries, and implementations focused on low-level development, algorithms, and systems."
   },
   "projectDetail": {
     "notFound": "Project Not Found",
