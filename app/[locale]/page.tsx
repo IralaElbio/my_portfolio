@@ -2,7 +2,6 @@ import React from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
 import Footer from "@/components/Footer";
 import { getDictionary } from "@/dictionaries";
 import { getPortfolioData } from "@/data/portfolio";
@@ -24,7 +23,7 @@ export default async function Home({ params }: HomeProps) {
       {/* Main Sections */}
       <main className="flex-1 flex flex-col">
         {/* Intro & Canvas Simulation */}
-        <Hero personalInfo={portfolioData.personalInfo} dict={dict} />
+        <Hero personalInfo={portfolioData.personalInfo} skills={portfolioData.skills} dict={dict} />
 
         {/* Selected engineering projects */}
         <Projects
@@ -33,9 +32,6 @@ export default async function Home({ params }: HomeProps) {
           dict={dict.projects}
           locale={locale}
         />
-
-        {/* Core engineering technical skills */}
-        <Skills skills={portfolioData.skills} dict={dict.skills} />
       </main>
 
       {/* Footer and Contacts */}

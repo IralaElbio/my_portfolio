@@ -18,11 +18,11 @@
       "education": "Formación Académica",
       "educationVal": "Ingeniería Informática (UBA)",
       "specialty": "Especialidad",
-      "specialtyVal": "Gameplay & Systems Programming",
+      "specialtyVal": "High-Performance Systems & Backend",
       "languages": "Lenguajes de Interés",
       "languagesVal": "C++, C#, Python, TypeScript",
       "interests": "Intereses de Desarrollo",
-      "interestsVal": "Sistemas Lógicos, Motores y Backend"
+      "interestsVal": "Motores de Simulación, Redes y Concurrencia"
     },
     "viewProjects": "Ver Proyectos"
   },

@@ -18,11 +18,11 @@
       "education": "Academic Background",
       "educationVal": "Computer Engineering (UBA)",
       "specialty": "Specialty",
-      "specialtyVal": "Gameplay & Systems Programming",
+      "specialtyVal": "High-Performance Systems & Backend",
       "languages": "Languages of Interest",
       "languagesVal": "C++, C#, Python, TypeScript",
       "interests": "Development Interests",
-      "interestsVal": "Logical Systems, Engines & Backend"
+      "interestsVal": "Simulation Engines, Networking & Concurrency"
     },
     "viewProjects": "View Projects"
   },

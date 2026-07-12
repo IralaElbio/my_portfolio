@@ -5,7 +5,7 @@ export const otherProjects: MentionedProject[] = [
     id: "kaggle-vpn",
     title: "VPN Proxy Classification - Kaggle",
     stack: ["Python", "XGBoost", "Pandas", "Machine Learning"],
-    description: "Trained Random Forest and XGBoost models to classify VPN/Proxy IP addresses using a massive 8 GB dataset (60M records) from Crowdsec. Secured 9th place in the Kaggle competition.",
+    description: "Optimized and trained classifiers (Random Forest, XGBoost) for IP segmentation, processing a massive 8 GB dataset (60 million records) under strict disk memory and CPU performance constraints. Secured 9th place in the Kaggle competition.",
     githubUrl: "https://github.com/IralaElbio"
   },
   {
