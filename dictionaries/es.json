@@ -18,11 +18,11 @@
       "education": "Formación Académica",
       "educationVal": "Ingeniería Informática (UBA)",
       "specialty": "Especialidad",
-      "specialtyVal": "Gameplay & Systems Programming",
+      "specialtyVal": "High-Performance Systems & Backend",
       "languages": "Lenguajes de Interés",
       "languagesVal": "C++, C#, Python, TypeScript",
       "interests": "Intereses de Desarrollo",
-      "interestsVal": "Sistemas Lógicos, Motores y Backend"
+      "interestsVal": "Motores de Simulación, Redes y Concurrencia"
     },
     "viewProjects": "Ver Proyectos"
   },
@@ -33,7 +33,9 @@
     "codeLink": "Código en GitHub",
     "studyCaseLink": "Ver Caso de Estudio",
     "highlightsHeader": "Destacados de Ingeniería",
-    "roadmapHeader": "Próxima actualización"
+    "roadmapHeader": "Próxima actualización",
+    "otherProjectsTitle": "Otros Proyectos de Interés",
+    "otherProjectsSubtitle": "Menciones de herramientas, librerías e implementaciones enfocadas en el desarrollo de bajo nivel, algoritmos y sistemas."
   },
   "projectDetail": {
     "notFound": "Proyecto No Encontrado",

@@ -12,7 +12,7 @@ interface ProjectDetailClientProps {
 
 export default function ProjectDetailClient({ project, dict, locale }: ProjectDetailClientProps) {
   // State for active tab in architecture details
-  const [activeTab, setActiveTab] = useState<string>("lobby");
+  const [activeTab, setActiveTab] = useState<string>(project?.details?.sections[0]?.id || "lobby");
   // State for active challenge index within the selected section
   const [expandedChallenge, setExpandedChallenge] = useState<number | null>(0);
   // State for modal image viewer (lightbox)
